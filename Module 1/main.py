@@ -9,6 +9,10 @@ def load_data():
         data = json.load(f)
     return data
 
+def save_data(data):
+    with open('students.json','w') as f:
+        json.dump(data, f)
+
 @app.get("/")
 def hello():
     return "Student Management System API"
@@ -31,9 +35,7 @@ def view_student_by_id(student_id: str = Path(..., description="Student id of th
         return data[student_id]
     else:
         raise HTTPException(status_code=404, detail='Student not found')
-
-
-
+    
 
 @app.get("/sort")
 def view_sorted_students(sorted_by: str = Query(..., description="Sort on the basis of class, age, roll, marks"), order: str = Query('asc', description="choose order: asc or desc")):
@@ -71,3 +73,9 @@ def create_student(student: dict = Body()):
     save_data(data)
 
     return "Successfully student created"
+
+
+
+
+
+
